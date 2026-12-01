@@ -26,7 +26,7 @@
     .timeline { display:flex;align-items:center;gap:8px;overflow:auto;padding:3px 1px 8px }.step { flex:0 0 43px;height:43px;border-radius:11px;background:#f2f0e9;color:#6b7479;font-weight:800;position:relative}.step.active{background:var(--dark);color:#fff}.step:not(:last-child):after{content:"";width:9px;height:1px;background:#c8c6be;position:absolute;left:45px;top:21px}.new-step{flex:0 0 43px;height:43px;border:1px dashed #aeb4b3;border-radius:11px;background:transparent;font-size:22px;color:#68747c}.step-info{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}.step-info strong{font-size:14px}.step-info span{display:block;font-size:12px;color:var(--muted)}.sequence-actions{display:flex;gap:8px}.play{background:var(--orange);color:#fff;min-width:88px}.play:hover{background:#d96622}.play.playing{background:var(--dark)}
     .right .legend{display:grid;gap:8px}.legend div{display:flex;align-items:center;gap:9px;font-size:13px}.legend i{width:10px;height:10px;border-radius:50%;display:block}.stat{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #ece9e1;font-size:13px}.stat b{font-size:18px}.help{margin-top:15px;padding:12px;border-radius:10px;background:#fff3e8;font-size:12px;color:#80522d}.empty{position:absolute;inset:0;z-index:1;display:grid;place-items:center;text-align:center;color:#fff9ec;font-weight:700;font-size:14px;text-shadow:0 1px 2px #8c421d}.empty span{display:block;font-size:11px;font-weight:500;margin-top:4px}.empty.hidden{display:none}
     dialog{width:min(92vw,520px);border:0;border-radius:18px;padding:0;color:var(--ink);box-shadow:0 24px 80px #10212d55}dialog::backdrop{background:#10212da8}.dialog-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.dialog-head h2{margin:0;font-size:17px}.dialog-body{padding:20px}.dialog-body label{display:block;margin-bottom:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.dialog-body input{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}.dialog-body p{color:var(--muted);font-size:13px}.dialog-actions{display:flex;gap:8px;margin-top:18px}.drive-status{min-height:20px;margin-top:12px;font-size:12px;font-weight:700;color:#257241}.close-dialog{background:transparent;font-size:22px;color:var(--muted)}details{margin-top:12px;font-size:12px;color:var(--muted)}summary{cursor:pointer;font-weight:800;color:var(--ink)}details pre{max-height:170px;overflow:auto;padding:10px;border-radius:8px;background:#142631;color:#eaf3f4;font-size:10px;white-space:pre-wrap}
-    @media(max-width:1050px){.save-pill{display:none}.drill-library select{max-width:125px}} @media(max-width:900px){main{grid-template-columns:220px minmax(350px,1fr);padding:18px}.right{display:none}.session-name{display:none}} @media(max-width:650px){header{padding:12px 16px;flex-wrap:wrap;gap:10px}.drill-library{order:3;width:100%}.drill-library select{flex:1;max-width:none}main{display:flex;flex-direction:column;padding:16px;gap:16px}.left{width:100%}.tool-grid{grid-template-columns:repeat(3,1fr)}.panel.left h3,.panel.left .note{display:none}.court{width:100%}.brand{font-size:18px}.step-info{align-items:flex-start;gap:10px;flex-direction:column}.sequence-actions{width:100%}}
+    @media(max-width:1050px){.save-pill{display:none}.drill-library select{max-width:125px}} @media(max-width:900px){main{grid-template-columns:220px minmax(350px,1fr);padding:18px}.right{display:none}.session-name{display:none}} @media(max-width:650px){header{padding:12px 16px;flex-wrap:wrap;gap:10px}.drill-library{order:3;width:100%;flex-wrap:wrap}.drill-library select{flex:1;min-width:100px;max-width:none}main{display:flex;flex-direction:column;padding:16px;gap:16px}.left{width:100%}.tool-grid{grid-template-columns:repeat(3,1fr)}.panel.left h3,.panel.left .note{display:none}.court{width:100%}.brand{font-size:18px}.step-info{align-items:flex-start;gap:10px;flex-direction:column}.sequence-actions{width:100%}}
 
     .board-wrap { width:100% }
     .court-caption { flex-wrap:wrap;gap:8px }
@@ -57,7 +57,7 @@
 </head>
 <body>
   <div class="app">
-    <header><div class="brand"><span class="brand-mark">◒</span><span>Drillboard<small>basketball planner</small></span></div><input class="session-name" aria-label="Drill name" value="Transition attack"><div class="drill-library"><select id="drillPicker" aria-label="Open a saved drill"></select><button class="header-action" id="newDrill">＋ New</button><button class="header-action primary" id="saveDrill">Save</button><button class="header-action drive" id="openDrive">Drive</button><button class="header-action danger" id="deleteDrill" title="Delete this drill">Delete</button><span class="save-pill" id="saveStatus">Saved locally</span></div></header>
+    <header><div class="brand"><span class="brand-mark">◒</span><span>Drillboard<small>basketball planner</small></span></div><input class="session-name" aria-label="Drill name" value="Transition attack"><div class="drill-library"><select id="drillPicker" aria-label="Open a saved drill"></select><button class="header-action" id="newDrill">＋ New</button><button class="header-action primary" id="saveDrill">Save</button><button class="header-action" id="openFiles" lang="fr">Fichiers</button><button class="header-action drive" id="openDrive">Drive</button><button class="header-action danger" id="deleteDrill" title="Delete this drill">Delete</button><span class="save-pill" id="saveStatus">Saved locally</span></div></header>
     <main>
       <aside class="panel left"><h2>Build your drill</h2><p class="hint">Choose a marker, then click the court to place it.</p><div class="tool-grid"><button class="tool active" data-tool="blue"><span class="token blue">1</span>Blue player</button><button class="tool" data-tool="red"><span class="token red">1</span>Red player</button><button class="tool" data-tool="ball"><span class="token ball">●</span>Basketball</button><button class="tool" data-tool="select">↖&nbsp; Select</button></div><div class="action-row"><button class="action danger" id="deleteSelected">Delete selected</button><button class="action" id="clearCourt">Clear court</button></div><h3>Coaching notes</h3><textarea class="note" placeholder="Add the key points for this sequence…"></textarea></aside>
       <section class="board-wrap"><div class="court-caption"><strong>Full court</strong><span>Drag markers to move them</span><button class="action" id="togglePrintable" aria-controls="printable" aria-expanded="false">Version Imprimable</button></div><div class="court" id="court" aria-label="Basketball full court drawing board"><div class="empty" id="empty">Place your first marker<span>Pick a player or ball from the left.</span></div>
@@ -90,6 +90,21 @@
       <aside class="panel right"><h2>On this step</h2><div class="stat"><span>Blue players</span><b id="blueCount">0</b></div><div class="stat"><span>Red players</span><b id="redCount">0</b></div><div class="stat"><span>Basketballs</span><b id="ballCount">0</b></div><h3>Legend</h3><div class="legend"><div><i style="background:var(--blue)"></i>Offense / blue team</div><div><i style="background:var(--red)"></i>Defense / red team</div><div><i style="background:var(--green)"></i>Basketball</div></div><div class="help"><b>Tip:</b> Start with a formation in Step 1, then add a step and reposition your markers to illustrate the action.</div></aside>
       <section class="panel" style="grid-column:2"><h2>Drill sequence</h2><div class="timeline" id="timeline"></div><div class="step-info"><div><strong id="stepTitle">Step 1</strong><span id="stepDescription">Set the starting positions.</span></div><div class="sequence-actions"><button class="action play" id="playSequence">▶ Play</button><button class="action" id="duplicateStep">Duplicate</button><button class="action danger" id="removeStep">Remove step</button></div></div></section>
     </main>
+    <dialog id="filesDialog" aria-labelledby="filesTitle" lang="fr">
+      <div class="dialog-head">
+        <h2 id="filesTitle">Importer ou exporter des exercices</h2>
+        <form method="dialog"><button class="close-dialog" aria-label="Fermer">×</button></form>
+      </div>
+      <div class="dialog-body">
+        <p>Importez un fichier JSON pour ajouter ses exercices à votre bibliothèque, ou téléchargez une sauvegarde de tous vos exercices.</p>
+        <input id="importFile" type="file" accept=".json,application/json" hidden>
+        <div class="dialog-actions">
+          <button type="button" class="header-action" id="importDrills">Importer un fichier JSON</button>
+          <button type="button" class="header-action primary" id="exportDrills">Exporter la bibliothèque</button>
+        </div>
+        <div class="drive-status" id="fileStatus" role="status"></div>
+      </div>
+    </dialog>
     <dialog id="driveDialog"><div class="dialog-head"><h2>Save to Google Drive</h2><button class="close-dialog" id="closeDrive" aria-label="Close">×</button></div><div class="dialog-body"><p>Connect through a Google Apps Script web app secured with your own API key. The key is kept only for this browser session—no Google sign-in is required here.</p><label for="driveEndpoint">Apps Script web app URL</label><input id="driveEndpoint" type="url" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="url"><label for="driveApiKey" style="margin-top:12px">Connector API key</label><input id="driveApiKey" type="password" placeholder="Your private connector key" autocomplete="off"><div class="dialog-actions"><button class="header-action" id="connectDrive">Connect</button><button class="header-action primary" id="saveToDrive" disabled>Save drill as JSON</button></div><div class="drive-status" id="driveStatus" role="status"></div><details><summary>Apps Script setup</summary><p>Create a script, add a Script Property named <code>DRILLBOARD_API_KEY</code>, deploy it as a web app running as you, and allow access to anyone with its URL.</p><pre>function doPost(e) {
   const data = JSON.parse(e.postData.contents);
   const key = PropertiesService.getScriptProperties()
@@ -292,7 +307,15 @@
     document.getElementById('printDrill').addEventListener('click', () => window.print());
 
     function assignPlayerNumbers(){ const assigned={blue:new Map(),red:new Map()},highest={blue:0,red:0};steps.flat().forEach(item=>{if(item.type==='ball')return;if(item.number){assigned[item.type].set(item.id,item.number);highest[item.type]=Math.max(highest[item.type],item.number);}});steps.flat().forEach(item=>{if(item.type==='ball')return;if(!assigned[item.type].has(item.id))assigned[item.type].set(item.id,++highest[item.type]);item.number=assigned[item.type].get(item.id);}); }
-    function persistLocal(){ if(!currentDrillId)return; drills[currentDrillId]={name:document.querySelector('.session-name').value.trim()||'Untitled drill',notes:document.querySelector('.note').value,steps:clone(steps)};localStorage.setItem(storageKey,JSON.stringify(drills));refreshPicker();document.getElementById('saveStatus').textContent='Saved locally'; }
+    function currentDrill() {
+      return {
+        name: document.querySelector('.session-name').value.trim() || 'Untitled drill',
+        notes: document.querySelector('.note').value,
+        steps: clone(steps)
+      };
+    }
+
+    function persistLocal(){ if(!currentDrillId)return; drills[currentDrillId]=currentDrill();localStorage.setItem(storageKey,JSON.stringify(drills));refreshPicker();document.getElementById('saveStatus').textContent='Saved locally'; }
     function markChanged(){ renderPrintable(); const s=document.getElementById('saveStatus');s.textContent='Saving…';clearTimeout(markChanged.timer);markChanged.timer=setTimeout(persistLocal,350); }
     function save(){ steps[currentStep]=[...court.querySelectorAll('.piece')].map(el=>({id:+el.dataset.id,type:el.dataset.type,number:el.dataset.number?+el.dataset.number:undefined,x:+el.style.left.replace('%',''),y:+el.style.top.replace('%','')})); markChanged(); updateInfo(); }
     function render(){ court.querySelectorAll('.piece').forEach(e=>e.remove()); steps[currentStep].forEach(addPiece); selected=null; document.getElementById('empty').classList.toggle('hidden',steps[currentStep].length>0); renderTimeline(); updateInfo(); renderPrintable(); }
@@ -322,6 +345,112 @@
     document.getElementById('newDrill').onclick=createDrill;
     document.getElementById('saveDrill').onclick=()=>{save();clearTimeout(markChanged.timer);persistLocal();};
     document.getElementById('deleteDrill').onclick=()=>{if(Object.keys(drills).length===1){steps=[[]];currentStep=0;document.querySelector('.session-name').value='Untitled drill';document.querySelector('.note').value='';render();persistLocal();return;}if(!confirm('Delete this saved drill?'))return;delete drills[currentDrillId];const nextId=Object.keys(drills)[0];localStorage.setItem(storageKey,JSON.stringify(drills));loadDrill(nextId);};
+    const filesDialog = document.getElementById('filesDialog');
+    const importFile = document.getElementById('importFile');
+    const fileStatus = document.getElementById('fileStatus');
+    const importButton = document.getElementById('importDrills');
+
+    function readImportedDrills(text) {
+      let data;
+      try {
+        data = JSON.parse(text.replace(/^\uFEFF/, ''));
+      } catch {
+        throw new Error('Ce fichier ne contient pas de JSON valide.');
+      }
+      if (!data || typeof data !== 'object' || Array.isArray(data)) {
+        throw new Error('Le fichier doit contenir une bibliothèque ou un exercice Drillboard.');
+      }
+
+      let entries = Object.values(data);
+      if (data.format === 'drillboard') {
+        if (data.version !== 1) throw new Error('Cette version du fichier Drillboard n’est pas prise en charge.');
+        entries = [data.drill];
+      }
+      if (entries.length === 0) throw new Error('Le fichier ne contient aucun exercice.');
+
+      return entries.map((drill, index) => {
+        const label = `Exercice ${index + 1}`;
+        if (!drill || typeof drill.name !== 'string' || !drill.name.trim() ||
+            (drill.notes !== undefined && typeof drill.notes !== 'string') ||
+            !Array.isArray(drill.steps) || !drill.steps.length) {
+          throw new Error(`${label} : nom, notes ou étapes invalides.`);
+        }
+        const importedSteps = drill.steps.map((step, stepIndex) => {
+          const stepLabel = `${label}, étape ${stepIndex + 1}`;
+          if (!Array.isArray(step)) throw new Error(`${stepLabel} : liste de marqueurs invalide.`);
+          const ids = new Set();
+          return step.map(piece => {
+            if (!piece || typeof piece.type !== 'string' || !Object.hasOwn(names, piece.type) ||
+                !Number.isSafeInteger(piece.id) ||
+                piece.id < 1 || ids.has(piece.id) ||
+                !Number.isFinite(piece.x) || piece.x < 0 || piece.x > 100 ||
+                !Number.isFinite(piece.y) || piece.y < 0 || piece.y > 100 ||
+                (piece.number !== undefined && (!Number.isSafeInteger(piece.number) || piece.number < 1))) {
+              throw new Error(`${stepLabel} : marqueur invalide.`);
+            }
+            ids.add(piece.id);
+            return { id: piece.id, type: piece.type, number: piece.number, x: piece.x, y: piece.y };
+          });
+        });
+        return { name: drill.name, notes: drill.notes ?? '', steps: importedSteps };
+      });
+    }
+
+    function librarySnapshot() {
+      return { ...drills, [currentDrillId]: currentDrill() };
+    }
+
+    document.getElementById('openFiles').onclick = () => {
+      fileStatus.textContent = '';
+      filesDialog.showModal();
+    };
+    importButton.onclick = () => importFile.click();
+    importFile.onchange = async () => {
+      const file = importFile.files[0];
+      if (!file) return;
+      importButton.disabled = true;
+      fileStatus.textContent = '';
+      try {
+        const text = await file.text();
+        const imported = readImportedDrills(text);
+        if (playing) throw new Error('Attendez la fin de la lecture avant d’importer.');
+        const library = librarySnapshot();
+        const prefix = `import-${Date.now()}-`;
+        let nextImport = 1;
+        let firstId;
+        for (const drill of imported) {
+          let id;
+          do { id = prefix + nextImport++; } while (Object.hasOwn(library, id));
+          library[id] = drill;
+          firstId ??= id;
+        }
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(library));
+        } catch {
+          throw new Error('Enregistrement impossible dans le stockage de ce navigateur.');
+        }
+        clearTimeout(markChanged.timer);
+        drills = library;
+        loadDrill(firstId);
+        fileStatus.textContent = imported.length === 1 ? '1 exercice importé.' : `${imported.length} exercices importés.`;
+      } catch (error) {
+        fileStatus.textContent = error.message || 'Impossible de lire ce fichier.';
+      } finally {
+        importFile.value = '';
+        importButton.disabled = false;
+      }
+    };
+    document.getElementById('exportDrills').onclick = () => {
+      const contents = JSON.stringify(librarySnapshot(), null, 2);
+      const url = URL.createObjectURL(new Blob([contents], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'BasketDrill_bibliotheque.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      fileStatus.textContent = 'Téléchargement de la bibliothèque lancé.';
+    };
+
     const driveDialog=document.getElementById('driveDialog'),driveStatus=document.getElementById('driveStatus'),endpointInput=document.getElementById('driveEndpoint'),apiKeyInput=document.getElementById('driveApiKey'),saveToDrive=document.getElementById('saveToDrive');
     function updateDriveState(message){saveToDrive.disabled=!(driveApiKey&&driveEndpoint);driveStatus.textContent=message||((driveApiKey&&driveEndpoint)?'API key connector ready.':'Enter the connector URL and API key.');}
     document.getElementById('openDrive').onclick=()=>{endpointInput.value=driveEndpoint;apiKeyInput.value=driveApiKey;updateDriveState();driveDialog.showModal();};
